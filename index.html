@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PWA</title>
+    <link rel="manifest" href="manifest.json">
+</head>
+<body>
+    <script>
+    //Funcion Load CSR
+    fetch('data.json')
+    .then(response => response.json())
+    .then(data => {
+        document.getElementById('titulo').textContent = data.titulo;
+        document.getElementById('descripcion').textContent = data.descripcion;
+    })
+    .catch(error => {
+        console.error('Error cargando el JSON:', error);
+    });
+
+    // Service Worker
+    if ('serviceWorker' in navigator) {
+        navigator.serviceWorker.register('sw.js')
+        .then(registration => {
+            console.log('Service Worker registrado:', registration.scope);
+        })
+        .catch(error => {
+            console.log('Error en el Service Worker:', error);
+        });
+    }    
+    </script>
+    <h1>Mi primera PWA</h1>
+    <ul>
+        <li>Rocio Ivanna Guzman López</li>
+        <li>06/Feb/26</li>
+        <li>idgs12</li>
+    </ul>
+
+    <table width="280" cellspacing="1" cellpadding="3" border="0" bgcolor="#7E1037">
+        <tr>
+           <td><font color="#ffffff" face="arial, verdana, helvetica">
+        <b id="titulo"></b>
+           </font></td>
+        </tr>
+        <tr>
+           <td bgcolor="#ffffff">
+           <font face="arial, verdana, helvetica" id="descripcion">
+           </font>
+           </td>
+        </tr>
+    </table>
+
+
+</body>
+</html>
